@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mirella Bays · Aulas de Alemão</title>
+    <meta
+      name="description"
+      content="Aulas de alemão personalizadas com Mirella Bays, professora licenciada em Letras - Português e Alemão pelo IFPLA. Online, didáticas e focadas nas suas necessidades."
+    />
+    <meta name="theme-color" content="#722F37" />
+
+    <!-- Favicon (inline SVG, German-themed) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23722F37'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23F5EDE0'%3EM%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts: Fraunces (display) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CDN (prototyping) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              wine: {
+                50: "#FBF1F2",
+                100: "#F5D9DC",
+                500: "#A1464E",
+                600: "#8A3640",
+                700: "#722F37",
+                800: "#5A252C",
+                900: "#421B20",
+              },
+              cream: {
+                50: "#FDFAF5",
+                100: "#F8F1E5",
+                200: "#F5EDE0",
+                300: "#EAD9C0",
+              },
+              gold: {
+                400: "#D9B979",
+                500: "#C9A961",
+                600: "#A88845",
+              },
+              ink: "#2A2520",
+              muted: "#6B5F54",
+            },
+            fontFamily: {
+              display: ["Fraunces", "Georgia", "serif"],
+              sans: [
+                "Inter",
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "sans-serif",
+              ],
+            },
+            boxShadow: {
+              soft: "0 6px 30px -8px rgba(42, 37, 32, 0.12)",
+              card: "0 2px 0 0 rgba(42, 37, 32, 0.04), 0 12px 32px -16px rgba(42, 37, 32, 0.18)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Base + accessibility */
+      :focus-visible {
+        outline: 2px solid #722f37;
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-feature-settings: "ss01", "cv11";
+        -webkit-font-smoothing: antialiased;
+      }
+      .grain {
+        background-image: radial-gradient(
+            rgba(42, 37, 32, 0.04) 1px,
+            transparent 1px
+          );
+        background-size: 4px 4px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      /* Subtle flag accent (top bar) */
+      .flag-strip {
+        background: linear-gradient(
+          90deg,
+          #1a1a1a 0 33.33%,
+          #c9302c 33.33% 66.66%,
+          #e3b900 66.66% 100%
+        );
+      }
+
+      /* Hand-drawn underline accent on display headings */
+      .accent-underline {
+        background-image: linear-gradient(
+          180deg,
+          transparent 70%,
+          rgba(201, 169, 97, 0.45) 70%,
+          rgba(201, 169, 97, 0.45) 90%,
+          transparent 90%
+        );
+      }
+
+      /* Subtle floating animation for hero blob */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      .float {
+        animation: float 6s ease-in-out infinite;
+      }
+    </style>
+  </head>
+
+  <body class="bg-cream-50 text-ink font-sans antialiased">
+    <!-- Skip link for a11y -->
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-wine-700 focus:text-cream-100 focus:px-4 focus:py-2 focus:rounded-md"
+      >Pular para o conteúdo</a
+    >
+
+    <!-- ============= NAV ============= -->
+    <header
+      class="sticky top-0 z-40 bg-cream-50/85 backdrop-blur border-b border-cream-300/60"
+    >
+      <div class="flag-strip h-1 w-full" aria-hidden="true"></div>
+      <nav
+        class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between"
+        aria-label="Navegação principal"
+      >
+        <a
+          href="#top"
+          class="flex items-center gap-2 group"
+          aria-label="Mirella Bays - início"
+        >
+          <span
+            class="w-9 h-9 rounded-full bg-wine-700 text-cream-100 grid place-items-center font-display font-bold text-lg shadow-soft"
+            >M</span
+          >
+          <span class="font-display text-lg font-semibold text-ink"
+            >Mirella Bays</span
+          >
+        </a>
+
+        <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+          <li>
+            <a href="#sobre" class="hover:text-wine-700 transition-colors"
+              >Sobre</a
+            >
+          </li>
+          <li>
+            <a href="#metodologia" class="hover:text-wine-700 transition-colors"
+              >Metodologia</a
+            >
+          </li>
+          <li>
+            <a href="#valores" class="hover:text-wine-700 transition-colors"
+              >Valores</a
+            >
+          </li>
+          <li>
+            <a
+              href="#contato"
+              class="px-4 py-2 rounded-full bg-wine-700 text-cream-100 hover:bg-wine-800 transition-colors cursor-pointer shadow-soft"
+              >Agendar conversa</a
+            >
+          </li>
+        </ul>
+
+        <a
+          href="#contato"
+          class="md:hidden inline-flex items-center justify-center px-4 py-2 rounded-full bg-wine-700 text-cream-100 text-sm font-medium cursor-pointer"
+          >Agendar</a
+        >
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============= HERO ============= -->
+      <section id="top" class="relative overflow-hidden">
+        <div
+          class="absolute inset-0 grain opacity-60 pointer-events-none"
+          aria-hidden="true"
+        ></div>
+        <!-- decorative blob -->
+        <div
+          class="absolute -top-20 -right-24 w-96 h-96 rounded-full bg-wine-100/60 blur-3xl pointer-events-none"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-gold-400/20 blur-3xl pointer-events-none"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-16 sm:pb-24 relative"
+        >
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div class="lg:col-span-7">
+              <p
+                class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-wine-700 font-semibold mb-5"
+              >
+                <span class="w-6 h-px bg-wine-700"></span>
+                Lehrerin · Professora de Alemão
+              </p>
+              <h1
+                class="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05] tracking-tight text-ink"
+              >
+                <span class="accent-underline">Ich lerne</span> Deutsch —
+                <span class="text-wine-700 italic font-medium">und du?</span>
+              </h1>
+              <p
+                class="mt-6 text-lg sm:text-xl text-muted leading-relaxed max-w-xl"
+              >
+                Aulas de alemão <strong>personalizadas</strong>, dinâmicas e
+                pensadas para o seu ritmo. Online, com acompanhamento próximo
+                e material em um portal exclusivo para alunos.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://wa.me/5551985404189?text=Ol%C3%A1%20Mirella%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20alem%C3%A3o."
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-wine-700 text-cream-100 font-medium shadow-soft hover:bg-wine-800 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M20.5 3.5A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.2-1.62A12 12 0 0012 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.19-3.5-8.5zM12 21.8c-1.85 0-3.66-.5-5.24-1.44l-.38-.22-3.69.97.99-3.6-.25-.37A9.83 9.83 0 012.2 12 9.8 9.8 0 0112 2.2 9.8 9.8 0 0121.8 12 9.8 9.8 0 0112 21.8zm5.4-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48a9 9 0 01-1.66-2.07c-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"
+                    />
+                  </svg>
+                  Falar no WhatsApp
+                </a>
+                <a
+                  href="#valores"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-ink/15 text-ink font-medium hover:bg-ink/5 transition-colors cursor-pointer"
+                >
+                  Ver valores
+                  <svg
+                    class="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17L17 7M17 7H8M17 7V16" />
+                  </svg>
+                </a>
+              </div>
+
+              <dl
+                class="mt-10 grid grid-cols-3 gap-6 max-w-md text-sm"
+                aria-label="Diferenciais"
+              >
+                <div>
+                  <dt class="text-muted">Duração da aula</dt>
+                  <dd class="font-display text-2xl font-semibold text-ink mt-1">
+                    50<span class="text-base text-muted"> min</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-muted">Níveis</dt>
+                  <dd class="font-display text-2xl font-semibold text-ink mt-1">
+                    A1 – C1
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-muted">Modalidade</dt>
+                  <dd class="font-display text-2xl font-semibold text-ink mt-1">
+                    Online
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Visual card -->
+            <div class="lg:col-span-5">
+              <div class="relative float">
+                <div
+                  class="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl bg-wine-700"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="relative rounded-3xl bg-cream-100 border border-cream-300 p-8 shadow-card"
+                >
+                  <div
+                    class="aspect-[4/5] rounded-2xl bg-gradient-to-br from-wine-100 via-cream-200 to-gold-400/30 grid place-items-center text-wine-700"
+                    aria-label="Foto de Mirella Bays"
+                  >
+                    <!-- Placeholder portrait SVG -->
+                    <svg
+                      viewBox="0 0 200 250"
+                      class="w-32 h-40"
+                      aria-hidden="true"
+                    >
+                      <circle cx="100" cy="85" r="40" fill="#722F37" />
+                      <path
+                        d="M40 220c0-33 27-60 60-60s60 27 60 60"
+                        fill="#722F37"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-6">
+                    <p
+                      class="font-display text-2xl font-semibold text-ink leading-tight"
+                    >
+                      Mirella Bays
+                    </p>
+                    <p class="text-muted text-sm mt-1">
+                      Licenciada em Letras — Português e Alemão
+                    </p>
+                    <p class="text-gold-600 text-xs font-semibold tracking-wider uppercase mt-2">
+                      IFPLA
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============= ABOUT / METODOLOGIA ============= -->
+      <section id="metodologia" class="py-20 sm:py-28 bg-cream-100/60">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="max-w-2xl">
+            <p
+              class="text-xs uppercase tracking-[0.2em] text-wine-700 font-semibold mb-3"
+            >
+              Como funcionam as aulas
+            </p>
+            <h2
+              class="font-display text-4xl sm:text-5xl font-semibold text-ink leading-tight"
+            >
+              Feitas para <span class="italic text-wine-700">você</span>, do
+              seu jeito.
+            </h2>
+            <p class="mt-5 text-muted text-lg leading-relaxed">
+              As aulas são totalmente personalizadas e planejadas de acordo com
+              as suas necessidades, objetivos e ritmo. Para tornar o processo
+              mais leve e envolvente, utilizo diferentes metodologias e
+              recursos didáticos, sempre com foco nas quatro competências
+              essenciais da Língua Alemã.
+            </p>
+          </div>
+
+          <!-- Bento grid - 4 skills -->
+          <div
+            class="mt-12 grid grid-cols-1 md:grid-cols-6 gap-4 sm:gap-5"
+            aria-label="As quatro competências desenvolvidas"
+          >
+            <!-- Hören -->
+            <div
+              class="md:col-span-3 md:row-span-2 rounded-2xl bg-cream-50 border border-cream-300 p-7 shadow-card hover:shadow-soft transition-shadow"
+            >
+              <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold">
+                Hörverstehen
+              </p>
+              <h3
+                class="font-display text-3xl font-semibold text-ink mt-2 leading-tight"
+              >
+                Hören
+              </h3>
+              <p class="text-muted mt-3 leading-relaxed">
+                Compreensão oral — áudios, vídeos, podcasts e materiais
+                autênticos para treinar seu ouvido para a melodia e os sons do
+                alemão.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-2 text-xs">
+                <span
+                  class="px-3 py-1 rounded-full bg-wine-50 text-wine-700 border border-wine-100"
+                  >Podcasts</span
+                >
+                <span
+                  class="px-3 py-1 rounded-full bg-wine-50 text-wine-700 border border-wine-100"
+                  >Filme & Série</span
+                >
+                <span
+                  class="px-3 py-1 rounded-full bg-wine-50 text-wine-700 border border-wine-100"
+                  >Liedermacher</span
+                >
+              </div>
+            </div>
+
+            <!-- Sprechen -->
+            <div
+              class="md:col-span-3 rounded-2xl bg-wine-700 text-cream-100 p-7 shadow-card hover:shadow-soft transition-shadow"
+            >
+              <p
+                class="text-xs uppercase tracking-widest text-gold-400 font-semibold"
+              >
+                Sprechen
+              </p>
+              <h3
+                class="font-display text-3xl font-semibold mt-2 leading-tight"
+              >
+                Fala
+              </h3>
+              <p class="text-cream-200/90 mt-3 leading-relaxed">
+                Conversação guiada desde a primeira aula, com correção
+                gentil e foco em fluência natural.
+              </p>
+            </div>
+
+            <!-- Lesen -->
+            <div
+              class="md:col-span-3 rounded-2xl bg-cream-200 border border-cream-300 p-7 shadow-card hover:shadow-soft transition-shadow"
+            >
+              <p
+                class="text-xs uppercase tracking-widest text-wine-700 font-semibold"
+              >
+                Lesen
+              </p>
+              <h3
+                class="font-display text-3xl font-semibold text-ink mt-2 leading-tight"
+              >
+                Leitura
+              </h3>
+              <p class="text-muted mt-3 leading-relaxed">
+                Textos graduais e temas do seu interesse — de notícias a
+                literatura — para expandir vocabulário e gramática em
+                contexto.
+              </p>
+            </div>
+
+            <!-- Schreiben -->
+            <div
+              class="md:col-span-3 rounded-2xl bg-cream-50 border border-cream-300 p-7 shadow-card hover:shadow-soft transition-shadow"
+            >
+              <p
+                class="text-xs uppercase tracking-widest text-gold-600 font-semibold"
+              >
+                Schreiben
+              </p>
+              <h3
+                class="font-display text-3xl font-semibold text-ink mt-2 leading-tight"
+              >
+                Escrita
+              </h3>
+              <p class="text-muted mt-3 leading-relaxed">
+                Emails, redações, diários e exercícios para você ganhar
+                confiança ao se expressar por escrito.
+              </p>
+            </div>
+          </div>
+
+          <!-- Portal / Material -->
+          <div
+            class="mt-10 rounded-2xl bg-ink text-cream-100 p-8 sm:p-10 shadow-card grid sm:grid-cols-3 gap-6 items-center"
+          >
+            <div class="sm:col-span-2">
+              <p
+                class="text-xs uppercase tracking-widest text-gold-400 font-semibold"
+              >
+                Portal do aluno
+              </p>
+              <h3
+                class="font-display text-2xl sm:text-3xl font-semibold mt-2 leading-tight"
+              >
+                Todo o material em um só lugar.
+              </h3>
+              <p class="text-cream-200/80 mt-3 leading-relaxed">
+                Livro didático, atividades, exercícios e recursos extras ficam
+                disponíveis em um portal exclusivo. O planejamento de cada
+                aula é compartilhado antes do encontro — você chega sabendo o
+                que vai ser trabalhado.
+              </p>
+            </div>
+            <div class="sm:col-span-1">
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                  Material organizado
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                  Plano de aula antecipado
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                  Acompanhamento da evolução
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============= SOBRE MIRELLA ============= -->
+      <section id="sobre" class="py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <div class="lg:col-span-5 lg:sticky lg:top-28">
+              <p
+                class="text-xs uppercase tracking-[0.2em] text-wine-700 font-semibold mb-3"
+              >
+                Sobre a professora
+              </p>
+              <h2
+                class="font-display text-4xl sm:text-5xl font-semibold text-ink leading-tight"
+              >
+                Quem está do
+                <span class="italic text-wine-700">outro lado</span> da tela.
+              </h2>
+            </div>
+            <div class="lg:col-span-7 space-y-5 text-muted text-lg leading-relaxed">
+              <p>
+                Sou <strong class="text-ink">Mirella Bays</strong>, professora
+                de Língua Alemã, licenciada em
+                <strong class="text-ink">Letras — Português e Alemão</strong>
+                pelo IFPLA. Acredito que aprender um idioma novo é também abrir
+                uma porta para outras culturas, formas de pensar e
+                possibilidades — e é esse entusiasmo que tento levar para cada
+                aula.
+              </p>
+              <p>
+                Meu compromisso é construir, junto com cada aluno, um caminho
+                próprio de aprendizagem: com paciência nos detalhes, atenção
+                ao que importa <em>para você</em>, e leveza nos processos.
+              </p>
+
+              <div class="flex flex-wrap gap-3 pt-4">
+                <span
+                  class="px-4 py-2 rounded-full border border-cream-300 bg-cream-100 text-sm text-ink"
+                  >🇩🇪 Deutsch als Fremdsprache</span
+                >
+                <span
+                  class="px-4 py-2 rounded-full border border-cream-300 bg-cream-100 text-sm text-ink"
+                  >📚 Letras — IFPLA</span
+                >
+                <span
+                  class="px-4 py-2 rounded-full border border-cream-300 bg-cream-100 text-sm text-ink"
+                  >🎯 A1 a C1</span
+                >
+                <span
+                  class="px-4 py-2 rounded-full border border-cream-300 bg-cream-100 text-sm text-ink"
+                  >🌎 Online · qualquer fuso</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============= VALORES ============= -->
+      <section id="valores" class="py-20 sm:py-28 bg-cream-100/60">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="max-w-2xl">
+            <p
+              class="text-xs uppercase tracking-[0.2em] text-wine-700 font-semibold mb-3"
+            >
+              Investimento
+            </p>
+            <h2
+              class="font-display text-4xl sm:text-5xl font-semibold text-ink leading-tight"
+            >
+              Valores
+              <span class="italic text-wine-700">transparentes</span>,
+              sem surpresas.
+            </h2>
+            <p class="mt-5 text-muted text-lg leading-relaxed">
+              Mensalidades com frequência definida por você. Quanto mais
+              aulas por semana, menor o custo por hora — e mais rápido o seu
+              progresso.
+            </p>
+          </div>
+
+          <!-- Individual -->
+          <div class="mt-12">
+            <div class="flex items-baseline justify-between mb-5">
+              <h3
+                class="font-display text-2xl sm:text-3xl font-semibold text-ink"
+              >
+                Aulas individuais
+              </h3>
+              <span class="text-sm text-muted">1 aluno · 50 min/aula</span>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <article
+                class="rounded-2xl bg-cream-50 border border-cream-300 p-6 shadow-card hover:border-wine-700/40 hover:-translate-y-1 transition-all duration-200"
+              >
+                <p class="text-sm text-muted">1x por semana</p>
+                <p
+                  class="font-display text-4xl font-semibold text-ink mt-2"
+                >
+                  R$ 400
+                </p>
+                <p class="text-xs text-muted mt-1">mensais</p>
+              </article>
+              <article
+                class="rounded-2xl bg-cream-50 border-2 border-wine-700 p-6 shadow-card relative hover:-translate-y-1 transition-all duration-200"
+              >
+                <span
+                  class="absolute -top-3 left-6 px-3 py-1 rounded-full bg-wine-700 text-cream-100 text-xs font-semibold"
+                  >Mais escolhido</span
+                >
+                <p class="text-sm text-muted">2x por semana</p>
+                <p
+                  class="font-display text-4xl font-semibold text-ink mt-2"
+                >
+                  R$ 700
+                </p>
+                <p class="text-xs text-muted mt-1">mensais</p>
+              </article>
+              <article
+                class="rounded-2xl bg-cream-50 border border-cream-300 p-6 shadow-card hover:border-wine-700/40 hover:-translate-y-1 transition-all duration-200"
+              >
+                <p class="text-sm text-muted">3x por semana</p>
+                <p
+                  class="font-display text-4xl font-semibold text-ink mt-2"
+                >
+                  R$ 950
+                </p>
+                <p class="text-xs text-muted mt-1">mensais</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Duo / Group -->
+          <div class="mt-14">
+            <div class="flex items-baseline justify-between mb-5">
+              <h3
+                class="font-display text-2xl sm:text-3xl font-semibold text-ink"
+              >
+                Aulas em dupla ou coletivas
+              </h3>
+              <span class="text-sm text-muted">2+ alunos · 50 min/aula</span>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <article
+                class="rounded-2xl bg-cream-50 border border-cream-300 p-6 shadow-card hover:border-gold-500/60 hover:-translate-y-1 transition-all duration-200"
+              >
+                <p class="text-sm text-muted">1x por semana</p>
+                <p
+                  class="font-display text-4xl font-semibold text-ink mt-2"
+                >
+                  R$ 500
+                </p>
+                <p class="text-xs text-muted mt-1">mensais</p>
+              </article>
+              <article
+                class="rounded-2xl bg-cream-50 border border-cream-300 p-6 shadow-card hover:border-gold-500/60 hover:-translate-y-1 transition-all duration-200"
+              >
+                <p class="text-sm text-muted">2x por semana</p>
+                <p
+                  class="font-display text-4xl font-semibold text-ink mt-2"
+                >
+                  R$ 950
+                </p>
+                <p class="text-xs text-muted mt-1">mensais</p>
+              </article>
+              <article
+                class="rounded-2xl bg-cream-50 border border-cream-300 p-6 shadow-card hover:border-gold-500/60 hover:-translate-y-1 transition-all duration-200"
+              >
+                <p class="text-sm text-muted">3x por semana</p>
+                <p
+                  class="font-display text-4xl font-semibold text-ink mt-2"
+                >
+                  R$ 1.300
+                </p>
+                <p class="text-xs text-muted mt-1">mensais</p>
+              </article>
+            </div>
+
+            <p class="mt-5 text-sm text-muted italic">
+              * Valores por aluno nas aulas em dupla/coletivas.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============= PAGAMENTO & POLÍTICA ============= -->
+      <section id="politica" class="py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-16">
+            <div class="lg:col-span-5">
+              <p
+                class="text-xs uppercase tracking-[0.2em] text-wine-700 font-semibold mb-3"
+              >
+                Pagamento & Cancelamento
+              </p>
+              <h2
+                class="font-display text-4xl sm:text-5xl font-semibold text-ink leading-tight"
+              >
+                Regras claras, relações
+                <span class="italic text-wine-700">tranquilas</span>.
+              </h2>
+            </div>
+
+            <div class="lg:col-span-7 space-y-8">
+              <div>
+                <h3
+                  class="font-display text-xl font-semibold text-ink mb-3 flex items-center gap-3"
+                >
+                  <span
+                    class="w-8 h-8 rounded-full bg-wine-700 text-cream-100 grid place-items-center text-sm font-semibold"
+                    >1</span
+                  >
+                  Quando pagar
+                </h3>
+                <p class="text-muted leading-relaxed pl-11">
+                  A data do pagamento mensal pode ser definida de acordo com a
+                  opção mais conveniente para você.
+                </p>
+              </div>
+
+              <div>
+                <h3
+                  class="font-display text-xl font-semibold text-ink mb-3 flex items-center gap-3"
+                >
+                  <span
+                    class="w-8 h-8 rounded-full bg-wine-700 text-cream-100 grid place-items-center text-sm font-semibold"
+                    >2</span
+                  >
+                  Como pagar
+                </h3>
+                <p class="text-muted leading-relaxed pl-11 mb-3">
+                  Os pagamentos podem ser realizados via:
+                </p>
+                <div class="pl-11 flex flex-wrap gap-2">
+                  <span
+                    class="px-4 py-2 rounded-full bg-cream-100 border border-cream-300 text-sm font-medium"
+                    >Pix</span
+                  >
+                  <span
+                    class="px-4 py-2 rounded-full bg-cream-100 border border-cream-300 text-sm font-medium"
+                    >Wise</span
+                  >
+                  <span
+                    class="px-4 py-2 rounded-full bg-cream-100 border border-cream-300 text-sm font-medium"
+                    >PayPal</span
+                  >
+                </div>
+              </div>
+
+              <div>
+                <h3
+                  class="font-display text-xl font-semibold text-ink mb-3 flex items-center gap-3"
+                >
+                  <span
+                    class="w-8 h-8 rounded-full bg-wine-700 text-cream-100 grid place-items-center text-sm font-semibold"
+                    >3</span
+                  >
+                  Reagendamento
+                </h3>
+                <p class="text-muted leading-relaxed pl-11">
+                  Caso seja necessário remarcar uma aula, peço que o aviso
+                  seja feito com pelo menos
+                  <strong class="text-ink">2 horas de antecedência</strong>.
+                  Dessa forma, será possível reorganizar o horário.
+                </p>
+              </div>
+
+              <div
+                class="rounded-xl border-l-4 border-wine-700 bg-wine-50 p-5 pl-11"
+              >
+                <p class="text-sm text-ink/80 leading-relaxed">
+                  <strong>Importante:</strong> cancelamentos comunicados com
+                  menos de 2 horas de antecedência, ou a ausência sem aviso
+                  prévio, serão considerados como aula realizada e, portanto,
+                  <strong>não poderão ser repostos</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============= CTA / CONTATO ============= -->
+      <section id="contato" class="py-20 sm:py-28 bg-wine-700 text-cream-100 relative overflow-hidden">
+        <div
+          class="absolute inset-0 opacity-10 pointer-events-none"
+          aria-hidden="true"
+        >
+          <div
+            class="absolute top-10 left-10 w-72 h-72 rounded-full bg-cream-200 blur-3xl"
+          ></div>
+          <div
+            class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-gold-400 blur-3xl"
+          ></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center relative">
+          <p
+            class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold mb-4"
+          >
+            Eai, ficou interessado?
+          </p>
+          <h2
+            class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight"
+          >
+            Vamos marcar uma conversa
+            <span class="italic text-gold-400">sem compromisso</span>?
+          </h2>
+          <p
+            class="mt-6 text-lg sm:text-xl text-cream-200/90 max-w-2xl mx-auto leading-relaxed"
+          >
+            Que tal conversarmos para nos conhecermos e alinharmos a melhor
+            forma de trabalharmos juntos? Será um grande prazer ensinar um
+            pouquinho mais da Língua Alemã para você.
+          </p>
+
+          <div class="mt-10 flex flex-wrap justify-center gap-3">
+            <a
+              href="https://wa.me/5551985404189?text=Ol%C3%A1%20Mirella%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20alem%C3%A3o."
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-cream-100 text-wine-700 font-semibold shadow-soft hover:bg-cream-50 transition-colors cursor-pointer"
+            >
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.5 3.5A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.2-1.62A12 12 0 0012 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.19-3.5-8.5zM12 21.8c-1.85 0-3.66-.5-5.24-1.44l-.38-.22-3.69.97.99-3.6-.25-.37A9.83 9.83 0 012.2 12 9.8 9.8 0 0112 2.2 9.8 9.8 0 0121.8 12 9.8 9.8 0 0112 21.8z"
+                />
+              </svg>
+              Chamar no WhatsApp
+            </a>
+            <a
+              href="mailto:fraubays@gmail.com"
+              class="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-cream-100/30 text-cream-100 font-semibold hover:bg-cream-100/10 transition-colors cursor-pointer"
+            >
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+              Enviar e-mail
+            </a>
+          </div>
+
+          <div
+            class="mt-12 grid sm:grid-cols-3 gap-5 text-left max-w-3xl mx-auto"
+          >
+            <a
+              href="https://wa.me/5551985404189"
+              target="_blank"
+              rel="noopener"
+              class="group rounded-2xl bg-cream-100/10 hover:bg-cream-100/15 border border-cream-100/20 p-5 transition-colors cursor-pointer"
+            >
+              <div
+                class="w-10 h-10 rounded-full bg-gold-400 text-wine-800 grid place-items-center mb-3"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20.5 3.5A11.94 11.94 0 0012 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.2-1.62A12 12 0 0012 24c6.63 0 12-5.37 12-12 0-3.19-1.24-6.19-3.5-8.5zM12 21.8c-1.85 0-3.66-.5-5.24-1.44l-.38-.22-3.69.97.99-3.6-.25-.37A9.83 9.83 0 012.2 12 9.8 9.8 0 0112 2.2 9.8 9.8 0 0121.8 12 9.8 9.8 0 0112 21.8z"
+                  />
+                </svg>
+              </div>
+              <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">
+                WhatsApp
+              </p>
+              <p class="font-display text-lg font-semibold mt-1">
+                +55 51 98540-4189
+              </p>
+            </a>
+
+            <a
+              href="mailto:fraubays@gmail.com"
+              class="group rounded-2xl bg-cream-100/10 hover:bg-cream-100/15 border border-cream-100/20 p-5 transition-colors cursor-pointer"
+            >
+              <div
+                class="w-10 h-10 rounded-full bg-gold-400 text-wine-800 grid place-items-center mb-3"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+              </div>
+              <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">
+                E-mail
+              </p>
+              <p class="font-display text-lg font-semibold mt-1 break-all">
+                fraubays@gmail.com
+              </p>
+            </a>
+
+            <a
+              href="https://instagram.com/mirella.bays"
+              target="_blank"
+              rel="noopener"
+              class="group rounded-2xl bg-cream-100/10 hover:bg-cream-100/15 border border-cream-100/20 p-5 transition-colors cursor-pointer"
+            >
+              <div
+                class="w-10 h-10 rounded-full bg-gold-400 text-wine-800 grid place-items-center mb-3"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4 1 .5.4.7.8 1 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-1 1.4-.4.5-.8.7-1.4 1-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-1-.5-.4-.7-.8-1-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 1-1.4.4-.5.8-.7 1.4-1 .4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zm0 5.4a4.4 4.4 0 100 8.8 4.4 4.4 0 000-8.8zm0 7.2a2.8 2.8 0 110-5.6 2.8 2.8 0 010 5.6zm5.6-7.4a1 1 0 11-2 0 1 1 0 012 0z"
+                  />
+                </svg>
+              </div>
+              <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">
+                Instagram
+              </p>
+              <p class="font-display text-lg font-semibold mt-1">
+                @mirella.bays
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============= FOOTER ============= -->
+    <footer class="bg-ink text-cream-200/80 py-10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flag-strip h-1 w-24 rounded mb-6" aria-hidden="true"></div>
+        <div
+          class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+        >
+          <div>
+            <p class="font-display text-lg font-semibold text-cream-100">
+              Mirella Bays
+            </p>
+            <p class="text-sm text-cream-200/60">
+              Lehrerin · Professora de Língua Alemã
+            </p>
+          </div>
+          <p class="text-xs text-cream-200/50">
+            © <span id="year"></span> Mirella Bays · Feito com Sorgfalt
+            (cuidado).
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Update year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
